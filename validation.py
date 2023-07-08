@@ -1,0 +1,44 @@
+from keras.preprocessing.image import ImageDataGenerator
+from keras.preprocessing import image
+import numpy as np
+from keras.models import load_model
+import os
+
+# Chargement du modèle
+loaded_model = load_model("my_model.h5")
+
+test_datagen = ImageDataGenerator(rescale=1.0 / 255)
+
+print("Making new predictions...")
+
+test_set = test_datagen.flow_from_directory(
+    "archive/dataset/test_set", target_size=(64, 64), batch_size=32, class_mode="binary"
+)
+
+correct_prediction = 0
+incorrect_prediction = 0
+
+if loaded_model:
+    for i in range(len(test_set)):
+        images, labels = test_set[i]
+
+        predictions = loaded_model.predict(images)
+        predictions = np.round(
+            predictions
+        ).flatten()  # Arrondir les prédictions à 0 ou 1
+
+        for j in range(len(predictions)):
+            if predictions[j] == labels[j]:
+                correct_prediction += 1
+            else:
+                incorrect_prediction += 1
+
+if correct_prediction + incorrect_prediction > 0:
+    accuracy = correct_prediction / (correct_prediction + incorrect_prediction)
+else:
+    accuracy = 0
+
+print("Total processed images: ", correct_prediction + incorrect_prediction)
+print("Correct predictions: ", correct_prediction)
+print("Incorrect predictions: ", incorrect_prediction)
+print("Accuracy: ", round(accuracy * 100, 5), "%")
