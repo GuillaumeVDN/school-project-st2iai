@@ -1,0 +1,46 @@
+# Dossiers
+__pycache__/
+venv/
+myenv/
+.env/
+
+# Fichiers
+*.pyc
+*.pyo
+*.pyd
+*.pyz
+*.pyzw
+*.pycache
+*.egg-info/
+dist/
+build/
+*.egg
+*.log
+*.swp
+*.swo
+
+# Environnement virtuel
+.env/
+venv/
+ENV/
+
+# Fichiers de configuration
+*.cfg
+*.conf
+*.ini
+
+# Fichiers de données sensibles
+*.secret
+
+# Fichiers générés par l'IDE
+.idea/
+.vscode/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Fichiers de logs
+*.log
+logs/
+log/
