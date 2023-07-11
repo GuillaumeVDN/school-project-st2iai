@@ -1,8 +1,6 @@
 from keras.preprocessing.image import ImageDataGenerator
-from keras.preprocessing import image
-import numpy as np
 from keras.models import load_model
-import os
+import numpy as np
 
 # Chargement du modèle
 loaded_model = load_model("my_model.h5")
