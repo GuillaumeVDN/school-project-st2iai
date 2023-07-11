@@ -3,7 +3,7 @@ from keras.models import load_model
 import numpy as np
 
 # Chargement du modèle
-loaded_model = load_model("my_model.h5")
+loaded_model = load_model("dogscats_model.h5")
 
 test_datagen = ImageDataGenerator(rescale=1.0 / 255)
 
