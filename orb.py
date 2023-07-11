@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from utils import get_random_file
 
-orb = cv2.ORB_create()
+orb = cv2.ORB_create()  # type: ignore
 
 random_file = get_random_file("archive/dataset/test_set/")
 
