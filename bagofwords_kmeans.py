@@ -75,20 +75,27 @@ svm.setKernel(cv2.ml.SVM_LINEAR)
 svm.train(im_features, cv2.ml.ROW_SAMPLE, np.array(image_labels))
 
 # Prédiction
-print("Predicting...")
-img_path = utils.get_random_file('archive/dataset/test_set/')
-img = cv2.imread(img_path, cv2.IMREAD_GRAYSCALE)
-_, descriptors = sift.detectAndCompute(img, None)
-words, _ = vq(descriptors, voc)
-hist = np.zeros((1, k), "float32")
-for w in words:
-    hist[0][w] += 1
-hist = scale.transform(hist)
-prediction = svm.predict(hist)[1][0][0]
-print("Prediction: " + labels_id_map[prediction])
-print("Prediction all: " + str(labels_id_map))
+print("Predicting all...")
 
-# Affichage
-cv2.imshow('Image', img)
-cv2.waitKey(0)
-cv2.destroyAllWindows()
+correct_predictions = 0
+total_predictions = 0
+
+for label_id, label_name in labels_id_map.items():
+    class_folder = os.path.join(dataset_path, label_name)
+    if os.path.isdir(class_folder):
+        for image_name in os.listdir(class_folder):
+            image_path = os.path.join(class_folder, image_name)
+            img = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)
+            _, descriptors = sift.detectAndCompute(img, None)
+            words, _ = vq(descriptors, voc)
+            hist = np.zeros((1, k), "float32")
+            for w in words:
+                hist[0][w] += 1
+            hist = scale.transform(hist)
+            prediction = svm.predict(hist)[1][0][0]
+            if prediction == label_id:
+                correct_predictions += 1
+            total_predictions += 1
+
+validation_rate = correct_predictions / total_predictions
+print("Validation rate: {:.2f}%".format(validation_rate * 100))
