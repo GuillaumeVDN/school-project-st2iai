@@ -54,10 +54,14 @@ voc = kmeans.cluster_centers_
 # Histogrammes de mots visuels pour chaque image
 print("Building visual word histograms...")
 im_features = np.zeros((len(image_dataset), k), "float32")
+desc_start_idx = 0
 for i in range(len(image_dataset)):
-    words, _ = vq(image_descriptors[i], voc)
+    _, descriptors = sift.detectAndCompute(image_dataset[i], None)
+    desc_end_idx = desc_start_idx + descriptors.shape[0]
+    words, _ = vq(image_descriptors[desc_start_idx:desc_end_idx], voc)
     for w in words:
         im_features[i][w] += 1
+    desc_start_idx = desc_end_idx
 
 # Normalisation des histogrammes
 print("Normalizing histograms...")
