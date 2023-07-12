@@ -7,7 +7,7 @@ print("Getting data...")
 (X_train, y_train), (X_test, y_test) = mnist.load_data()
 
 # Reshape the data to two dimensions
-#X_train = X_train.reshape((X_train.shape[0], -1))
+X_train = X_train.reshape((X_train.shape[0], -1))
 
 print("Fitting model...")
 classifier = SVC(kernel = 'poly', random_state = 0, degree = 5)
