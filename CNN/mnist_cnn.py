@@ -1,5 +1,3 @@
-# from keras.datasets import mnist
-
 # # the data, shuffled and split between train and test sets
 # (X_train, Y_train), (X_test, Y_test) = mnist.load_data()
 
@@ -16,50 +14,59 @@
 
 # Importing libraries
 from keras.models import Sequential
-from keras.layers import Conv2D, MaxPooling2D, Flatten, Dense
+from keras.layers import (
+    Conv2D,
+    MaxPooling2D,
+    Flatten,
+    Dense,
+    BatchNormalization,
+    Dropout,
+)
 from keras.preprocessing.image import ImageDataGenerator
+from keras.utils import to_categorical
 from keras.datasets import mnist
 
 # Load the MNIST dataset
 (X_train, Y_train), (X_test, Y_test) = mnist.load_data()
 
+num_classes = 10
+Y_train = to_categorical(Y_train, num_classes)
+Y_test = to_categorical(Y_test, num_classes)
+
 # Reshape the input data to match the input shape of the first convolutional layer
 X_train = X_train.reshape(X_train.shape[0], 28, 28, 1)
 X_test = X_test.reshape(X_test.shape[0], 28, 28, 1)
 
-# Initialising the CNN
-print("Initializing the CNN...")
+
 classifier = Sequential()
+classifier.add(Conv2D(32, kernel_size=3, activation="relu", input_shape=(28, 28, 1)))
+classifier.add(BatchNormalization())
+classifier.add(Conv2D(32, kernel_size=3, activation="relu"))
+classifier.add(BatchNormalization())
+classifier.add(Conv2D(32, kernel_size=5, strides=2, padding="same", activation="relu"))
+classifier.add(BatchNormalization())
+classifier.add(Dropout(0.4))
 
-# Step 1 - Convolution
-print("Step 1 - Convolution...")
-classifier.add(Conv2D(32, (3, 3), input_shape=(28, 28, 1), activation="relu"))
+classifier.add(Conv2D(64, kernel_size=3, activation="relu"))
+classifier.add(BatchNormalization())
+classifier.add(Conv2D(64, kernel_size=3, activation="relu"))
+classifier.add(BatchNormalization())
+classifier.add(Conv2D(64, kernel_size=5, strides=2, padding="same", activation="relu"))
+classifier.add(BatchNormalization())
+classifier.add(Dropout(0.4))
 
-# Step 2 - Pooling
-print("Step 2 - Pooling...")
-classifier.add(MaxPooling2D(pool_size=(2, 2)))
+classifier.add(Conv2D(128, kernel_size=4, activation="relu"))
+classifier.add(BatchNormalization())
 
-# Adding a second convolutional layer
-print("Adding a second convolutional layer...")
-classifier.add(Conv2D(32, (3, 3), activation="relu"))
-classifier.add(MaxPooling2D(pool_size=(2, 2)))
-
-# Step 3 - Flattening
-print("Step 3 - Flattening...")
 classifier.add(Flatten())
 
-# Step 4 - Full connection
-print("Step 4 - Full connection...")
-classifier.add(Dense(units=128, activation="relu"))
-classifier.add(Dense(units=10, activation="softmax"))
+classifier.add(Dropout(0.4))
 
-# Compiling the CNN
-print("Compiling the CNN...")
-classifier.compile(
-    optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"]
-)
+classifier.add(Dense(10, activation="softmax"))
 
-# Part 2 - Fitting the CNN to the images
+classifier.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
+
+# Fitting the CNN to the images
 print("Fitting the CNN to the images...")
 train_datagen = ImageDataGenerator(
     rescale=1.0 / 255, shear_range=0.2, zoom_range=0.2, horizontal_flip=True
@@ -81,5 +88,5 @@ classifier.fit(
 
 # Saving the model
 print("Saving the model...")
-classifier.save("mnist_model.h5")
+classifier.save("CNN/mnist_model2.h5")
 print("Model saved successfully!")
