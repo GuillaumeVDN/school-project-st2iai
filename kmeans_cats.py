@@ -4,10 +4,9 @@ import numpy as np
 from scipy.cluster.vq import vq
 from sklearn.cluster import MiniBatchKMeans
 from sklearn.preprocessing import StandardScaler
-
+import matplotlib.pyplot as plt
 
 dataset_path = "archive/dataset/test_set/"
-
 
 # Extraction des descripteurs pour toutes les images
 print("Extracting descriptors...")
@@ -40,11 +39,10 @@ for label_name in os.listdir(dataset_path):
 
         label_id += 1
 
-
 # Test avec plusieurs valeurs de k
 validation_rates = []
 
-for i in range(64, 512, 16):
+for i in range(2, 10, 1):
     k = i
     print("Testing k = " + str(k))
 
@@ -105,3 +103,13 @@ for i in range(64, 512, 16):
 validation_rates.sort(key=lambda x: x[1], reverse=True)
 for k, validation_rate in validation_rates:
     print("k = {}, validation rate: {:.2f}%".format(k, validation_rate * 100))
+
+# Plot des performances
+print("Plotting validation rates...")
+x = [k for k, _ in validation_rates]
+y = [validation_rate for _, validation_rate in validation_rates]
+
+plt.plot(x, y)
+plt.xlabel("k")
+plt.ylabel("validation rate")
+plt.show()
