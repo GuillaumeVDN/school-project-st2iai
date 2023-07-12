@@ -64,5 +64,5 @@ classifier.fit(
 
 # Saving the model
 print("Saving the model...")
-classifier.save("my_model.h5")
+classifier.save("dogscats_model.h5")
 print("Model saved successfully!")
