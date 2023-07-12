@@ -1,4 +1,3 @@
-from sklearn.svm import SVC
 from keras.datasets import mnist
 import joblib
 
@@ -6,7 +5,7 @@ import joblib
 X_test = X_test.reshape((X_test.shape[0], -1))
 
 print("Loading model from file...")
-classifier_from_file = joblib.load('svm_model_rbf.pkl')
+classifier_from_file = joblib.load('Models/svm_model_poly_5.pkl')
 print("Loaded model from file!")
 
 print("Making new predictions...")
