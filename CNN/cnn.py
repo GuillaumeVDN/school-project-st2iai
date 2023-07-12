@@ -8,27 +8,25 @@ from keras.preprocessing.image import ImageDataGenerator
 print("Initializing the CNN...")
 classifier = Sequential()
 
-# Step 1 - Convolution
-print("Step 1 - Convolution...")
+# First convolutional layer
+print("First convolutional layer...")
 classifier.add(Conv2D(32, (3, 3), input_shape=(64, 64, 3), activation="relu"))
-
-# Step 2 - Pooling
-print("Step 2 - Pooling...")
+# Pooling
 classifier.add(MaxPooling2D(pool_size=(2, 2)))
 
-# Adding a second convolutional layer
-print("Adding a second convolutional layer...")
+print("Second convolutional layer...")
 classifier.add(Conv2D(32, (3, 3), activation="relu"))
 classifier.add(MaxPooling2D(pool_size=(2, 2)))
 
-# Step 3 - Flattening
-print("Step 3 - Flattening...")
+# Flattening
+print("Flattening...")
 classifier.add(Flatten())
 
-# Step 4 - Full connection
-print("Step 4 - Full connection...")
+# Full connection
+print("Full connection...")
 classifier.add(Dense(units=128, activation="relu"))
 classifier.add(Dense(units=1, activation="sigmoid"))
+
 
 # Compiling the CNN
 print("Compiling the CNN...")
@@ -64,5 +62,5 @@ classifier.fit(
 
 # Saving the model
 print("Saving the model...")
-classifier.save("dogscats_model.h5")
+classifier.save("CNN/dogscats_model.h5")
 print("Model saved successfully!")
