@@ -5,7 +5,7 @@ from utils import get_random_file
 
 orb = cv2.ORB_create()  # type: ignore
 
-random_file = get_random_file("archive/dataset/test_set/")
+random_file = get_random_file("../archive/dataset/test_set/")
 
 print("File selected:\n>>>", random_file)
 

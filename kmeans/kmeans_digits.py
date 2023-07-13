@@ -30,13 +30,12 @@ def process_k(k):
     Y_pred = kmeans.predict(X_test)
 
     # print("... calculating correct prediction rate")
-    label_mapping = {}
-    for cluster in range(k):
-        labels = Y_train[kmeans.labels_ == cluster]
-        most_common_label = np.bincount(labels).argmax()
-        label_mapping[cluster] = most_common_label
+    k_commons = {}
+    for ki in range(k):
+        labels = Y_train[kmeans.labels_ == ki]
+        k_commons[ki] = np.bincount(labels.astype('int')).argmax()
 
-    mapped_predictions = [label_mapping[pred] for pred in Y_pred]
+    mapped_predictions = [k_commons[pred] for pred in Y_pred]
     validation_rate = accuracy_score(Y_test, mapped_predictions)
     print("... validation rate with k = {}: {:.2f}%".format(k, validation_rate * 100))
 
