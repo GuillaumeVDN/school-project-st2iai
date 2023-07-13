@@ -20,7 +20,7 @@ X_train, Y_train = next(train_generator)
 X_train = X_train.reshape(len(X_train), -1)
 
 print("Fitting model...")
-classifier = SVC(kernel = 'poly', random_state = 0, degree = 5)
+classifier = SVC(kernel = 'poly', degree = 5)
 classifier.fit(X_train, Y_train)
 
 # Save the model to a file
