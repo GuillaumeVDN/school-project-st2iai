@@ -16,30 +16,16 @@
 from keras.models import Sequential
 from keras.layers import (
     Conv2D,
-    MaxPooling2D,
     Flatten,
     Dense,
     BatchNormalization,
     Dropout,
 )
 from keras.preprocessing.image import ImageDataGenerator
-from keras.utils import to_categorical
-from keras.datasets import mnist
-
-# Load the MNIST dataset
-(X_train, Y_train), (X_test, Y_test) = mnist.load_data()
-
-num_classes = 10
-Y_train = to_categorical(Y_train, num_classes)
-Y_test = to_categorical(Y_test, num_classes)
-
-# Reshape the input data to match the input shape of the first convolutional layer
-X_train = X_train.reshape(X_train.shape[0], 28, 28, 1)
-X_test = X_test.reshape(X_test.shape[0], 28, 28, 1)
 
 
 classifier = Sequential()
-classifier.add(Conv2D(32, kernel_size=3, activation="relu", input_shape=(28, 28, 1)))
+classifier.add(Conv2D(32, kernel_size=3, activation="relu", input_shape=(64, 64, 3)))
 classifier.add(BatchNormalization())
 classifier.add(Conv2D(32, kernel_size=3, activation="relu"))
 classifier.add(BatchNormalization())
@@ -61,8 +47,7 @@ classifier.add(BatchNormalization())
 classifier.add(Flatten())
 
 classifier.add(Dropout(0.4))
-
-classifier.add(Dense(10, activation="softmax"))
+classifier.add(Dense(2, activation="softmax"))
 
 classifier.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
 
@@ -74,9 +59,19 @@ train_datagen = ImageDataGenerator(
 
 test_datagen = ImageDataGenerator(rescale=1.0 / 255)
 
-training_set = train_datagen.flow(X_train, Y_train, batch_size=32)
+training_set = train_datagen.flow_from_directory(
+    "archive/dataset/training_set",
+    target_size=(64, 64),
+    batch_size=32,
+    class_mode="categorical",
+)
 
-test_set = test_datagen.flow(X_test, Y_test, batch_size=32)
+test_set = test_datagen.flow_from_directory(
+    "archive/dataset/test_set",
+    target_size=(64, 64),
+    batch_size=32,
+    class_mode="categorical",
+)
 
 classifier.fit(
     training_set,
@@ -88,5 +83,5 @@ classifier.fit(
 
 # Saving the model
 print("Saving the model...")
-classifier.save("CNN/mnist_model2.h5")
+classifier.save("CNN/models/catsdogs_V2_model.h5")
 print("Model saved successfully!")

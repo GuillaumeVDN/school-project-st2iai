@@ -1,24 +1,20 @@
 from keras.preprocessing.image import ImageDataGenerator
 from keras.models import load_model
-from keras.utils import to_categorical
-from keras.datasets import mnist
 import numpy as np
 
 # Chargement du modèle
-loaded_model = load_model("CNN/mnist_model2.h5")
-
-# Load the MNIST dataset
-(X_train, Y_train), (X_test, Y_test) = mnist.load_data()
-
-num_classes = 10
-Y_test = to_categorical(Y_test, num_classes)
-X_test = X_test.reshape(X_test.shape[0], 28, 28, 1)
+loaded_model = load_model("CNN/models/catsdogs_V2_model.h5")
 
 test_datagen = ImageDataGenerator(rescale=1.0 / 255)
 
 print("Making new predictions...")
 
-test_set = test_datagen.flow(X_test, Y_test, batch_size=32)
+test_set = test_datagen.flow_from_directory(
+    "archive/dataset/test_set",
+    target_size=(64, 64),
+    batch_size=32,
+    class_mode="categorical",
+)
 
 print("len test_set: ", len(test_set))
 
@@ -35,11 +31,12 @@ if loaded_model:
         ).flatten()  # Arrondir les prédictions à 0 ou 1
 
         all_labels = []
+
         for label in labels:
             for i in range(len(label)):
                 all_labels.append(label[i])
 
-        for j in range(len(all_labels)):
+        for j in range(len(predictions)):
             if predictions[j] == all_labels[j]:
                 correct_prediction += 1
             else:
